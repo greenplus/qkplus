@@ -28,6 +28,7 @@ const CONFIG = {
   roomGroupOrder,
 };
 
+const CARD_DESIGN_KEY = "prime-daifugo-card-design";
 const SOUND_SETTING_KEY = "prime-daifugo-" + CONFIG.productKey + "-sound-enabled";
 const TOURNAMENT_TOKEN_KEY = "prime-daifugo-" + CONFIG.productKey + "-tournament-tokens";
 const PLAYER_PROFILE_KEY = "primeqk_player_profile_v1";
@@ -163,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
   configureProductUi();
   initializeIdentityForm();
   bindEvents();
+  initializeCardDesign();
   setRandomNameIfEmpty();
   initializeRecruitmentForm();
   initializePracticeAuth();
@@ -4005,9 +4007,37 @@ function toggleAssistRest() {
   renderAssist();
 }
 
+function initializeCardDesign() {
+  const select = document.getElementById("cardDesignSelect");
+  if (!select) return;
+
+  try {
+    if (localStorage.getItem(CARD_DESIGN_KEY) === "divisibility") {
+      select.value = "divisibility";
+    }
+  } catch {
+    // The selector still works for this page if storage is unavailable.
+  }
+
+  document.body.dataset.cardDesign = select.value;
+  select.addEventListener("change", () => {
+    document.body.dataset.cardDesign = select.value;
+    try {
+      localStorage.setItem(CARD_DESIGN_KEY, select.value);
+    } catch {
+      // Keep the current setting even if storage is unavailable.
+    }
+  });
+}
+
 function cardButton(card, options = {}) {
   const btn = document.createElement(options.staticOnly ? "div" : "button");
   btn.className = `playing-card ${isRedSuit(card.suit) ? "red" : ""}`;
+  if (!isJoker(card)) {
+    const rank = Number(card.rank);
+    btn.dataset.mod3 = String(rank % 3);
+    if ([1, 3, 7, 9, 11, 13].includes(rank)) btn.dataset.primeEnding = "";
+  }
   if (options.field) btn.classList.add("field-card");
   if (!options.staticOnly) btn.type = "button";
   const suit = document.createElement("span");

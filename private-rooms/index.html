@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>素数大富豪＋ プライベートルーム</title>
-    <link rel="stylesheet" href="../client-common/styles.css?v=shared-7a205177d4d1" />
+    <link rel="stylesheet" href="../client-common/styles.css?v=shared-f01481d4b0cf" />
     <link rel="stylesheet" href="../theme.css?v=hyakki-20261006-1" />
     <link rel="stylesheet" href="./private.css?v=20261109" />
   </head>
@@ -187,6 +187,16 @@
               <small>最初の入室者が対戦前に選択できます。</small>
             </label>
             <details id="hyakkiRuleHelp" class="hidden"><summary>ルール説明</summary><p id="hyakkiRuleDescription"></p></details>
+            <details class="display-settings">
+              <summary>表示設定</summary>
+              <label class="card-design-setting" for="cardDesignSelect">
+                <span>トランプのデザイン</span>
+                <select id="cardDesignSelect" class="full-select">
+                  <option value="default">デフォルト</option>
+                  <option value="divisibility">倍数判定を補助</option>
+                </select>
+              </label>
+            </details>
             <div id="nextHint" class="next-hint">まずはサンプル登録を読み込みます。</div>
             <dl class="status-list">
               <div>
@@ -529,6 +539,6 @@
     </dialog>
 
     <script src="./product-config.js?v=private-20261109"></script>
-    <script src="../client-common/app.js?v=shared-deeb5bd4c223"></script>
+    <script src="../client-common/app.js?v=shared-f01481d4b0cf"></script>
   </body>
 </html>

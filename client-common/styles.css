@@ -812,6 +812,7 @@ textarea,
   line-height: 1.65;
 }
 
+.display-settings,
 .turn-order-settings {
   margin-top: 10px;
   border: 1px solid var(--line);
@@ -819,6 +820,7 @@ textarea,
   background: #f8fbf9;
 }
 
+.display-settings summary,
 .turn-order-settings summary {
   cursor: pointer;
   padding: 10px 12px;
@@ -827,6 +829,7 @@ textarea,
   font-weight: 900;
 }
 
+.display-settings[open] summary,
 .turn-order-settings[open] summary {
   border-bottom: 1px solid var(--line);
 }
@@ -1729,6 +1732,46 @@ textarea {
 .playing-card.selected {
   outline: 3px solid var(--accent);
   background: var(--accent-soft);
+}
+
+.card-design-setting {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+body[data-card-design="divisibility"] .playing-card {
+  background: #fff;
+}
+
+body[data-card-design="divisibility"] .playing-card[data-mod3="1"] {
+  --card-mod3-color: #b9ddfa;
+}
+
+body[data-card-design="divisibility"] .playing-card[data-mod3="2"] {
+  --card-mod3-color: #ffc9ce;
+}
+
+body[data-card-design="divisibility"] .playing-card:is([data-mod3="1"], [data-mod3="2"])::before,
+body[data-card-design="divisibility"] .playing-card[data-prime-ending]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+body[data-card-design="divisibility"] .playing-card:is([data-mod3="1"], [data-mod3="2"])::before {
+  background: var(--card-mod3-color);
+  clip-path: polygon(0 0, calc(200% / 3) 0, 0 calc(200% / 3));
+}
+
+body[data-card-design="divisibility"] .playing-card[data-prime-ending]::after {
+  background: #ffe587;
+  clip-path: polygon(100% calc(200% / 3), 100% 100%, calc(200% / 3) 100%);
+}
+
+body[data-card-design="divisibility"] .playing-card :is(.rank, .suit) {
+  z-index: 1;
 }
 
 .playing-card.assist-picked {
